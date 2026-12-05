@@ -139,7 +139,8 @@ export function SlotPicker({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_20rem] lg:items-start">
-      <div className="space-y-5">
+      {/* Su mobile il riepilogo è una barra fissa in basso: lasciamo spazio perché non copra gli orari. */}
+      <div className={`space-y-5 ${selected ? "pb-44 lg:pb-0" : ""}`}>
         {error && <p role="alert" className="alert alert-warning">{error}</p>}
         {isOwnProfile && (
           <p className="alert alert-info">
@@ -185,7 +186,7 @@ export function SlotPicker({
       {/* Riepilogo: laterale su desktop, barra fissa in basso su mobile. */}
       <aside
         aria-label="Riepilogo prenotazione"
-        className={`card sticky bottom-3 z-20 p-3.5 shadow-(--shadow-pop) lg:top-24 lg:bottom-auto lg:block lg:p-5 ${
+        className={`card fixed inset-x-3 bottom-3 z-20 p-3.5 shadow-(--shadow-pop) lg:sticky lg:inset-x-auto lg:top-24 lg:bottom-auto lg:block lg:p-5 ${
           selected ? "" : "hidden"
         }`}
       >
