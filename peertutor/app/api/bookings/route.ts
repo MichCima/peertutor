@@ -67,7 +67,7 @@ export const POST = handle("bookings.create", async (request: Request) => {
   if (!user) return errors.unauthorized();
 
   // Limite largo: deve fermare gli abusi, non 20 richieste legittime in parallelo.
-  const limit = rateLimit(`bookings:${user.id}`, 120, 60_000);
+  const limit = rateLimit(`bookings:${user.id}`, 600, 60_000);
   if (!limit.ok) return errors.rateLimited(limit.retryAfterS);
 
   const result = await createBooking({ slotId, studentId: user.id });
