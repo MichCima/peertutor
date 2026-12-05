@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
+/* ─── Design tokens di Ripasso ──────────────────────────────────────────────
+   Carta calda + inchiostro blu + giallo evidenziatore.
+   Definiti una volta sola qui; ogni componente usa solo questi. */
+@theme {
+  --color-paper: #faf7f0;
+  --color-surface: #ffffff;
+  --color-ink: #171c3a;
+  --color-muted: #555a75;
+  --color-line: #e4decf;
+  --color-line-strong: #cfc7b3;
+
+  --color-primary: #1f2a6b;
+  --color-primary-hover: #161f52;
+  --color-primary-soft: #e9ecfa;
+
+  --color-marker: #ffd84d;
+  --color-marker-soft: #fff4c2;
+
+  --color-success: #17693f;
+  --color-success-soft: #e2f4ea;
+  --color-danger: #a8261c;
+  --color-danger-soft: #fbe9e7;
+  --color-warning: #8a5300;
+  --color-warning-soft: #fdf0d5;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(23 28 58 / 0.05), 0 8px 24px -12px rgb(23 28 58 / 0.12);
+  --shadow-pop: 0 2px 4px rgb(23 28 58 / 0.06), 0 16px 40px -16px rgb(23 28 58 / 0.25);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Focus sempre visibile, coerente ovunque. */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[15px] font-semibold transition-colors duration-150 select-none;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    @apply cursor-not-allowed opacity-60;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-hover;
+  }
+  .btn-marker {
+    @apply bg-marker text-ink hover:brightness-95;
+  }
+  .btn-secondary {
+    @apply border border-line-strong bg-surface text-ink hover:bg-paper;
+  }
+  .btn-ghost {
+    @apply text-primary hover:bg-primary-soft;
+  }
+  .btn-danger {
+    @apply border border-danger/30 bg-surface text-danger hover:bg-danger-soft;
+  }
+  .btn-lg {
+    @apply min-h-13 px-6 text-base;
+  }
+  .btn-sm {
+    @apply min-h-9 rounded-lg px-3 py-1.5 text-sm;
+  }
+
+  .card {
+    @apply rounded-(--radius-card) border border-line bg-surface shadow-(--shadow-card);
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .input {
+    @apply block min-h-11 w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/70;
+  }
+  .input:focus {
+    @apply border-primary outline-none ring-3 ring-primary/20;
+  }
+  .hint {
+    @apply mt-1.5 text-sm text-muted;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .badge-success {
+    @apply bg-success-soft text-success;
+  }
+  .badge-warning {
+    @apply bg-warning-soft text-warning;
+  }
+  .badge-danger {
+    @apply bg-danger-soft text-danger;
+  }
+  .badge-neutral {
+    @apply bg-primary-soft text-primary;
+  }
+
+  .alert {
+    @apply flex items-start gap-3 rounded-xl border px-4 py-3 text-[15px];
+  }
+  .alert-danger {
+    @apply border-danger/25 bg-danger-soft text-danger;
+  }
+  .alert-success {
+    @apply border-success/25 bg-success-soft text-success;
+  }
+  .alert-warning {
+    @apply border-warning/25 bg-warning-soft text-warning;
+  }
+  .alert-info {
+    @apply border-primary/20 bg-primary-soft text-primary;
+  }
+
+  /* L'evidenziatore: la firma visiva del brand. */
+  .marker {
+    background: linear-gradient(
+      transparent 58%,
+      var(--color-marker) 58%,
+      var(--color-marker) 92%,
+      transparent 92%
+    );
+    padding: 0 0.12em;
+    margin: 0 -0.12em;
+    border-radius: 2px;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-xl bg-line/70;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .menu-item {
+    @apply flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[15px] font-medium hover:bg-paper;
+  }
 }

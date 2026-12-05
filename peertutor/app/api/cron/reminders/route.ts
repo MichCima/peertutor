@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { releaseExpiredHolds } from "@/lib/bookings";
 import { authorizeCron } from "@/lib/cron";
 import { handle } from "@/lib/http";
@@ -6,6 +7,7 @@ import { expireCheckoutSession } from "@/lib/payments";
 
 /** Promemoria 24h/1h (idempotenti) + rilascio degli hold scaduti. */
 export const GET = handle("cron.reminders", async (request: Request) => {
+  await connection();
   const denied = authorizeCron(request);
   if (denied) return denied;
 

@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 import { db } from "@/lib/db";
 import { tutorProfiles, users } from "@/lib/db/schema";
@@ -48,6 +49,9 @@ async function loadUser(userId: string): Promise<SessionUser | null> {
 /** Utente corrente (o null). Deduplicato per richiesta con React cache(). */
 export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   const store = await cookies();
+  // La verifica della scadenza legge l'ora corrente: con Cache Components va
+  // esplicitamente rimandata al momento della richiesta (anche nei prefetch).
+  await connection();
   const userId = verifySessionToken(store.get(SESSION_COOKIE)?.value);
   if (!userId) return null;
   return loadUser(userId);

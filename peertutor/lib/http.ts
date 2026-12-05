@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
@@ -76,6 +77,8 @@ export function handle<A extends unknown[]>(
     try {
       return await fn(...args);
     } catch (err) {
+      // Gli errori di controllo di Next (redirect, bail-out del prerender…) devono risalire.
+      unstable_rethrow(err);
       console.error(`[api] ${name} failed:`, err instanceof Error ? err.stack : err);
       return errors.internal();
     }

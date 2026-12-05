@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import { NextResponse, type NextRequest } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { safeEqual } from "@/lib/crypto";
@@ -26,6 +27,7 @@ export async function GET(request: NextRequest) {
 
     return back((await connectGoogle(user.id, code)) ? "ok" : "errore");
   } catch (err) {
+    unstable_rethrow(err);
     console.error("[google] callback:", err instanceof Error ? err.message : err);
     return back("errore");
   }
