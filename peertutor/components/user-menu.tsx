@@ -4,6 +4,7 @@ import { CalendarCheck, ChevronDown, LayoutDashboard, LogOut, UserRound } from "
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { hardNavigate } from "@/lib/api-client";
 import { Avatar } from "./avatar";
 
 export function UserMenu({ name, isTutor }: { name: string; isTutor: boolean }) {
@@ -31,7 +32,7 @@ export function UserMenu({ name, isTutor }: { name: string; isTutor: boolean }) 
     setLeaving(true);
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
     // Navigazione completa: azzera ogni stato lato client legato alla sessione.
-    window.location.assign("/");
+    hardNavigate("/");
   }
 
   const go = (href: string) => () => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { TriangleAlert } from "lucide-react";
+import Link from "next/link";
 import { useEffect } from "react";
 
 export default function ErrorPage({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
@@ -18,7 +19,7 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <button type="button" className="btn btn-primary" onClick={() => retry()}>Riprova</button>
-        <a href="/bookings" className="btn btn-secondary">Le mie prenotazioni</a>
+        <Link href="/bookings" className="btn btn-secondary">Le mie prenotazioni</Link>
       </div>
     </div>
   );

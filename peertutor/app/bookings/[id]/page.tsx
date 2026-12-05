@@ -14,9 +14,9 @@ type Props = {
 
 async function Content({ params, searchParams }: Props) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
-  const { user, details } = await loadBookingForPage(id, `/bookings/${id}`);
+  const { user, details, now } = await loadBookingForPage(id, `/bookings/${id}`);
   return (
-    <BookingView details={details} user={user} paymentCancelled={query.pagamento === "annullato"} />
+    <BookingView details={details} user={user} now={now} paymentCancelled={query.pagamento === "annullato"} />
   );
 }
 

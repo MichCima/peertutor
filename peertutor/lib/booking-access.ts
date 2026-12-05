@@ -13,5 +13,6 @@ export async function loadBookingForPage(id: string, returnTo: string) {
   if (!details || (details.booking.studentId !== user.id && details.slot.tutorId !== user.id)) {
     notFound();
   }
-  return { user, details };
+  // L'ora corrente è un dato della richiesta: la leggiamo qui, non durante il render.
+  return { user, details, now: Date.now() };
 }

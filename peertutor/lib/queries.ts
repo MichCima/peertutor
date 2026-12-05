@@ -137,7 +137,7 @@ const studentUser = alias(users, "student_user");
 /** Prenotazioni dello studente (escluse quelle scadute senza pagamento). */
 export async function listStudentBookings(studentId: string) {
   await freshen();
-  return db
+  const rows = await db
     .select({
       booking: bookings,
       slot: slots,
@@ -149,10 +149,18 @@ export async function listStudentBookings(studentId: string) {
     .where(
       and(
         eq(bookings.studentId, studentId),
-        inArray(bookings.status, ["pending_payment", "confirmed", "cancelled", "refunded"]),
+        // Niente rumore: nascondiamo i tentativi mai pagati (scaduti o annullati prima del pagamento).
+        sql`(${bookings.status} in ('pending_payment', 'confirmed', 'refunded') or (${bookings.status} = 'cancelled' and ${bookings.confirmedAt} is not null))`,
       ),
     )
     .orderBy(desc(slots.startsAt));
+  const now = Date.now();
+  return rows.map((r) => ({
+    ...r,
+    isUpcoming:
+      r.slot.endsAt.getTime() >= now &&
+      (r.booking.status === "pending_payment" || r.booking.status === "confirmed"),
+  }));
 }
 
 /** Tutti gli slot futuri del tutor con l'eventuale prenotazione attiva. */
@@ -197,7 +205,7 @@ export async function listTutorBookings(tutorId: string) {
     .where(
       and(
         eq(slots.tutorId, tutorId),
-        inArray(bookings.status, ["confirmed", "cancelled", "refunded", "pending_payment"]),
+        sql`(${bookings.status} in ('pending_payment', 'confirmed', 'refunded') or (${bookings.status} = 'cancelled' and ${bookings.confirmedAt} is not null))`,
       ),
     )
     .orderBy(desc(slots.startsAt));

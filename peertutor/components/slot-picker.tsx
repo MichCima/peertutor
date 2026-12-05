@@ -1,6 +1,7 @@
 "use client";
 
 import { CalendarX, Loader2, Lock, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api-client";
@@ -130,7 +131,7 @@ export function SlotPicker({
           <p className="max-w-xs text-sm text-muted">
             {tutorFirstName} non ha slot aperti nei prossimi giorni. Dai un&apos;occhiata agli altri tutor.
           </p>
-          <a href="/tutors" className="btn btn-primary mt-3">Vedi altri tutor</a>
+          <Link href="/tutors" className="btn btn-primary mt-3">Vedi altri tutor</Link>
         </div>
       </div>
     );
@@ -184,23 +185,30 @@ export function SlotPicker({
       {/* Riepilogo: laterale su desktop, barra fissa in basso su mobile. */}
       <aside
         aria-label="Riepilogo prenotazione"
-        className="card sticky bottom-3 z-20 p-4 shadow-(--shadow-pop) lg:top-24 lg:bottom-auto lg:p-5"
+        className={`card sticky bottom-3 z-20 p-3.5 shadow-(--shadow-pop) lg:top-24 lg:bottom-auto lg:block lg:p-5 ${
+          selected ? "" : "hidden"
+        }`}
       >
         {selected ? (
           <>
             <p className="hidden text-sm font-semibold text-muted lg:block">Hai scelto</p>
-            <p className="font-display text-lg leading-tight font-bold lg:mt-1">{selected.dayLabel}</p>
-            <p className="text-[15px] tabular-nums">
-              {selected.timeLabel} · {selected.durationLabel}
-              {selected.subject ? ` · ${selected.subject}` : ""}
-            </p>
-            <div className="mt-3 flex items-baseline justify-between border-t border-line pt-3">
-              <span className="text-sm text-muted">Totale, tutto incluso</span>
-              <span className="font-display text-2xl font-bold">{selected.priceLabel}</span>
+            <div className="flex items-start justify-between gap-3 lg:block">
+              <div>
+                <p className="font-display leading-tight font-bold lg:mt-1 lg:text-lg">{selected.dayLabel}</p>
+                <p className="text-sm tabular-nums lg:text-[15px]">
+                  {selected.timeLabel} · {selected.durationLabel}
+                  <span className="hidden lg:inline">{selected.subject ? ` · ${selected.subject}` : ""}</span>
+                </p>
+              </div>
+              <div className="text-right lg:mt-3 lg:flex lg:items-baseline lg:justify-between lg:border-t lg:border-line lg:pt-3">
+                <span className="hidden text-sm text-muted lg:inline">Totale, tutto incluso</span>
+                <span className="font-display text-2xl font-bold">{selected.priceLabel}</span>
+                <span className="block text-xs text-muted lg:hidden">tutto incluso</span>
+              </div>
             </div>
             <button
               type="button"
-              className="btn btn-primary btn-lg mt-3 w-full"
+              className="btn btn-primary btn-lg mt-2.5 w-full lg:mt-3"
               disabled={busy || isOwnProfile}
               onClick={() => book(selected.id)}
             >
@@ -214,9 +222,9 @@ export function SlotPicker({
                 </>
               )}
             </button>
-            <p className="mt-3 flex items-start gap-1.5 text-xs text-muted">
+            <p className="mt-2 flex items-start gap-1.5 text-xs text-muted lg:mt-3">
               <ShieldCheck size={15} className="mt-px shrink-0 text-success" aria-hidden="true" />
-              Pagamento sicuro con Stripe. Annullamento gratuito fino a 24 ore prima.
+              Pagamento sicuro con Stripe. Annulli gratis fino a 24 ore prima.
             </p>
           </>
         ) : (

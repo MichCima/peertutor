@@ -55,7 +55,7 @@ async function Content({ params, searchParams }: Props) {
 
   return (
     <>
-      <BookingView details={details} user={user} celebrate />
+      <BookingView details={details} user={user} now={loaded.now} celebrate />
       <div className="mt-6 flex flex-wrap gap-2">
         <Link href="/bookings" className="btn btn-secondary">Le mie prenotazioni</Link>
         <Link href="/tutors" className="btn btn-ghost">Prenota un&apos;altra sessione</Link>

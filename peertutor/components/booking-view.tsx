@@ -112,11 +112,14 @@ function StatusHeader({
 export function BookingView({
   details,
   user,
+  now,
   celebrate = false,
   paymentCancelled = false,
 }: {
   details: BookingDetails;
   user: SessionUser;
+  /** Istante della richiesta (ms), passato dalla pagina. */
+  now: number;
   /** Pagina di successo dopo il pagamento. */
   celebrate?: boolean;
   /** L'utente è tornato da Stripe senza pagare. */
@@ -126,7 +129,6 @@ export function BookingView({
   const viewer = booking.studentId === user.id ? "student" : "tutor";
   const tutorFirst = tutor.name.split(" ")[0];
   const rebookHref = `/tutors/${tutor.id}`;
-  const now = Date.now();
   const hoursLeft = (slot.startsAt.getTime() - now) / 3_600_000;
   const isPast = slot.endsAt.getTime() < now;
 

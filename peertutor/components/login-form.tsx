@@ -2,7 +2,7 @@
 
 import { GraduationCap, Loader2, PencilRuler } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { api } from "@/lib/api-client";
+import { api, hardNavigate } from "@/lib/api-client";
 
 type Mode = "register" | "login";
 
@@ -21,7 +21,7 @@ export function LoginForm({
   const [error, setError] = useState<string | null>(null);
 
   // Navigazione completa: la pagina di destinazione parte con la sessione nuova.
-  const done = () => window.location.assign(next);
+  const done = () => hardNavigate(next);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,7 +47,7 @@ export function LoginForm({
     setBusy(role);
     setError(null);
     const res = await api("/api/auth/demo", { body: { role } });
-    if (res.ok) return role === "tutor" && next === "/tutors" ? window.location.assign("/dashboard") : done();
+    if (res.ok) return role === "tutor" && next === "/tutors" ? hardNavigate("/dashboard") : done();
     setBusy(null);
     setError(res.message);
   }

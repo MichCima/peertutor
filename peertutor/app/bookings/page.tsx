@@ -43,11 +43,8 @@ function BookingRow({ row }: { row: Row }) {
 async function Content() {
   const user = await requireUser("/bookings");
   const rows = await listStudentBookings(user.id);
-  const now = Date.now();
-  const upcoming = rows
-    .filter((r) => r.slot.endsAt.getTime() >= now && ["pending_payment", "confirmed"].includes(r.booking.status))
-    .reverse();
-  const past = rows.filter((r) => !upcoming.includes(r));
+  const upcoming = rows.filter((r) => r.isUpcoming).reverse();
+  const past = rows.filter((r) => !r.isUpcoming);
 
   if (rows.length === 0) {
     return (

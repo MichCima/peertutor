@@ -1,3 +1,12 @@
+/**
+ * Navigazione con ricaricamento completo. Usata SOLO quando cambia la sessione
+ * (login, logout) o lo stato di pagamento: garantisce che header e pagine
+ * ripartano dal server con i cookie nuovi, senza cache client residue.
+ */
+export function hardNavigate(path: string): void {
+  window.location.href = path;
+}
+
 /** Helper lato client: chiama le API e restituisce sempre un esito tipizzato, mai un'eccezione. */
 export type ApiResult<T> =
   | { ok: true; status: number; data: T }

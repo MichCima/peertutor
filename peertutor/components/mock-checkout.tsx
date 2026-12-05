@@ -2,7 +2,7 @@
 
 import { CreditCard, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { api } from "@/lib/api-client";
+import { api, hardNavigate } from "@/lib/api-client";
 
 export function MockCheckout({ bookingId, amountLabel }: { bookingId: string; amountLabel: string }) {
   const [busy, setBusy] = useState<"success" | "declined" | null>(null);
@@ -14,7 +14,7 @@ export function MockCheckout({ bookingId, amountLabel }: { bookingId: string; am
     setError(null);
     const res = await api("/api/mock-pay", { body: { bookingId, outcome } });
     if (res.ok) {
-      window.location.assign(`/bookings/${bookingId}/success`);
+      hardNavigate(`/bookings/${bookingId}/success`);
       return;
     }
     setBusy(null);
