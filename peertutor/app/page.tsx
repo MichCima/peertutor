@@ -135,10 +135,14 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* Anteprima del prodotto: una prenotazione, così com'è nell'app. */}
-          <div aria-hidden="true" className="relative mx-auto w-full max-w-sm lg:ml-auto">
-            <div className="absolute -inset-3 -rotate-2 rounded-[1.75rem] bg-marker" />
-            <div className="card relative p-5">
+          {/* Anteprima del prodotto. Sembra interattiva, quindi lo è: tutta la scheda porta ai tutor. */}
+          <Link
+            href="/tutors"
+            aria-label="Guarda gli orari liberi e prenota"
+            className="group relative mx-auto block w-full max-w-sm lg:ml-auto"
+          >
+            <div className="absolute -inset-3 -rotate-2 rounded-[1.75rem] bg-marker transition-transform group-hover:-rotate-3" />
+            <div aria-hidden="true" className="card relative p-5">
               <p className="text-sm font-semibold text-muted">Giovedì, Analisi 1</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <span className="rounded-xl border border-line-strong px-3 py-2 text-sm font-semibold">10:00–11:00</span>
@@ -156,7 +160,7 @@ export default function LandingPage() {
                 Ti ricordiamo la sessione 24 ore e 1 ora prima.
               </div>
             </div>
-          </div>
+          </Link>
         </div>
       </section>
 

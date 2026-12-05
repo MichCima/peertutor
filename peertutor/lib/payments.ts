@@ -32,7 +32,8 @@ export async function startCheckout(
   if (!stripe) {
     // Nessuna chiave Stripe: checkout simulato, dichiarato come tale, solo in DEMO_MODE.
     return integrations.mockPayments
-      ? { url: `${env.appUrl}/pay/mock/${booking.id}`, mock: true }
+      // Percorso relativo: funziona anche se APP_URL non coincide con l'host in uso.
+      ? { url: `/pay/mock/${booking.id}`, mock: true }
       : { url: null, mock: false };
   }
 
