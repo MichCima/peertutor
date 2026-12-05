@@ -26,7 +26,7 @@ async function verifyWithStripe(bookingId: string, expectedSessionId: string | n
   if (!stripe || !expectedSessionId || sessionId !== expectedSessionId) return;
   try {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
-    if (session.payment_status !== "paid") return;
+    if (session.payment_status === "unpaid") return;
     const paymentIntentId =
       typeof session.payment_intent === "string" ? session.payment_intent : (session.payment_intent?.id ?? null);
     const outcome = await settlePayment({ bookingId, paymentIntentId });

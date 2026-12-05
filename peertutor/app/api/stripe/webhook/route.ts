@@ -55,7 +55,8 @@ export async function POST(request: Request) {
         case "checkout.session.async_payment_succeeded": {
           const session = event.data.object;
           const bookingId = bookingIdOf(session);
-          if (!bookingId || session.payment_status !== "paid") break;
+          // "no_payment_required": sessione coperta al 100% da un codice sconto.
+          if (!bookingId || session.payment_status === "unpaid") break;
           const paymentIntentId =
             typeof session.payment_intent === "string"
               ? session.payment_intent

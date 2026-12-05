@@ -61,9 +61,9 @@ La domanda si accende **intorno a un appello**: 3–4 settimane prima.
 | **Totale** | | | | **~220** |
 
 **Offerta di lancio studenti:** prima sessione a **−50% con il codice `BENVENUTO`**, sconto a
-carico della piattaforma (il tutor incassa il pieno). *Nota: il codice sconto non è ancora
-implementato nel prodotto: è il primo sviluppo da fare prima del lancio (Stripe Promotion Codes
-sulla Checkout Session).*
+carico della piattaforma (il tutor incassa il pieno). *Nota tecnica: il Checkout accetta già i
+codici promozionali di Stripe; il codice `BENVENUTO` va creato nella dashboard Stripe (Coupon 50%,
+«solo primo ordine»). Non è stato provato in questo ambiente.*
 
 ## Loop di crescita
 

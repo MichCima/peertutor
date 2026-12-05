@@ -41,6 +41,9 @@ export async function startCheckout(
       {
         mode: "payment",
         locale: "it",
+        // Codici sconto (es. BENVENUTO) creati dalla dashboard Stripe: lo sconto è a carico
+        // della piattaforma, `amount_cents` e il netto del tutor restano sul prezzo pieno.
+        allow_promotion_codes: true,
         customer_email: student.email,
         client_reference_id: booking.id,
         metadata: { bookingId: booking.id, slotId: slot.id },
