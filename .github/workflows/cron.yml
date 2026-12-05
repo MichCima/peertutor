@@ -1,0 +1,30 @@
+# Promemoria ogni 10 minuti.
+# Il piano Hobby di Vercel consente solo cron giornalieri (vedi peertutor/vercel.json):
+# questo workflow copre i promemoria "1 ora prima" e il rilascio degli hold scaduti.
+# Richiede due secret del repository: APP_URL (es. https://ripasso.vercel.app) e CRON_SECRET.
+name: cron-reminders
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Chiama l'endpoint dei promemoria
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "APP_URL o CRON_SECRET non configurati: salto."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 60 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$APP_URL/api/cron/reminders"
